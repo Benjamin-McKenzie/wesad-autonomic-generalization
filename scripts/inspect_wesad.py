@@ -251,3 +251,87 @@ for file_path in subject_files:
         "Labels:", labels.shape # 700hz
     )
 
+# Preprocessing check of S2
+
+with open("data/raw/WESAD/S2/S2.pkl", "rb") as file:
+    data = pickle.load(file, encoding = "latin1")
+
+wrist_data = data["signal"]["wrist"]
+
+w_bvp = wrist_data["BVP"]
+print("Shape: ", w_bvp.shape)
+print("Data type:", w_bvp.dtype) # EDA TEMP
+
+w_acc = wrist_data["ACC"]
+print("Shape:", w_acc.shape)
+print("Data type:",w_acc.dtype)
+
+w_eda = wrist_data["EDA"]
+print("Shape:", w_eda.shape)
+print("Data type:",w_eda.dtype)
+
+w_temp = wrist_data["TEMP"]
+print("Shape:", w_temp.shape)
+print("Data type:",w_temp.dtype)
+
+# 30 second window
+bvp_segment = w_bvp[0:1920] #64*30
+acc_segment = w_acc[0:960] #32*30
+eda_segment = w_eda[0:120] #4*30
+temp_segment = w_temp[0:120] #4*30
+
+# 30 sec window shapes
+print("BVP segment shape:", bvp_segment.shape)
+print("ACC segment shape:", acc_segment.shape)
+print("EDA segment shape:", eda_segment.shape)
+print("Temp segment shape:", temp_segment.shape)
+
+# # Plot 30sec segment (all 3 axes for ACC)
+# import matplotlib.pyplot as plt
+# import numpy as np
+
+# # Time axis (sec)
+# bvp_time = np.arange(len(bvp_segment)) / 64 # divide by hertz to get elapsed seconds
+# acc_time = np.arange(len(acc_segment)) / 32
+# eda_time = np.arange(len(eda_segment)) / 4
+# temp_time = np.arange(len(temp_segment)) / 4
+
+# # 4 vert stacked plots
+# fig, axes = plt.subplots(4, 1, figsize=(12, 10))
+
+# # BVP
+# axes[0].plot(bvp_time, bvp_segment[:, 0])
+# axes[0].set_title("Wrist BVP")
+# axes[0].set_ylabel("Amplitude")
+
+# # ACC
+# axes[1].plot(acc_time, acc_segment[:, 0], label="X")
+# axes[1].plot(acc_time, acc_segment[:, 1], label="Y")
+# axes[1].plot(acc_time, acc_segment[:, 2], label="Z")
+# axes[1].set_title("Wrist ACC")
+# axes[1].set_ylabel("Acceleration")
+# axes[1].legend()
+
+# # EDA
+# axes[2].plot(eda_time, eda_segment[:, 0]) # [:, 0] selects 1st col of 2d array
+# axes[2].set_title("Wrist EDA")
+# axes[2].set_ylabel("Conductance")
+
+# # TEMP
+# axes[3].plot(temp_time, temp_segment[:, 0])
+# axes[3].set_title("Wrist Temperature")
+# axes[3].set_ylabel("Temperature")
+# axes[3].set_xlabel("Time (seconds)")
+
+# plt.tight_layout()
+# plt.show() 
+
+# Label check
+labels = data["label"]
+print(np.unique(labels[:21000], return_counts = True))
+
+#find first non zero label
+print(np.where(labels != 0)[0][0])
+
+# which label appears at first non zero
+print(labels[214583])
