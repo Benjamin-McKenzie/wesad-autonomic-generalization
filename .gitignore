@@ -6,7 +6,7 @@ data/
 venv/
 
 # Generated files
-__pychache__/
+__pycache__/
 *.py[cod]
 .pytest_cache/
 
