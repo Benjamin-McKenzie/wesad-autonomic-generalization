@@ -1,18 +1,18 @@
-# Files from dataset
+# Dataset files
 data/
 
-# Environments
+# Python environments
 .venv/
 venv/
 
-# Generated files
+# Python generated files
 __pycache__/
 *.py[cod]
 .pytest_cache/
 
-#IDE & os files
-.DS_Store
-.vscode/
-
 # Jupyter
 .ipynb_checkpoints/
+
+# IDE and OS files
+.DS_Store
+.vscode/
